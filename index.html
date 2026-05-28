@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Derma Scan Interactivo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="particles"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <div class="hero-badge">DERMA EXPERIENCE</div>
+      <h1>Skin Scan Interactivo</h1>
+      <p>
+Pasa frente a la cámara para ver filtros dermatológicos simulados sobre el rostro.
+        Señala una zona para activar un mensaje temporal educativo.
+      </p>
+    </header>
+
+    <section class="layout">
+      <div class="left-col">
+        <div class="top-stats card glass">
+          <div class="stat-block">
+            <div class="stat-label">Interacción</div>
+            <div id="scoreLine" class="stat-value">🧴 Zonas exploradas: 0 | ✨ Modo educativo</div>
+          </div>
+        </div>
+
+        <div class="stage-card glass">
+          <div class="stage-topbar">
+            <div class="live-badge">
+              <span class="live-dot"></span>
+              Cámara en vivo
+            </div>
+            <div class="mini-chip">Face + Hand Tracking</div>
+          </div>
+
+          <div class="stage">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+
+            <div class="stage-hud">
+              <div id="hudLine" class="hud-box">🧠 IA: preparando sistema…</div>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <div id="status" class="status-pill">Cargando modelos...</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-col" aria-hidden="true">
+        <div id="gameBox" class="game-card glass">
+          <div id="questionLine" class="question-line">Señala una zona del rostro</div>
+          <div id="optWrap" class="options-grid">
+            <div id="opt0" class="option-card"><div id="optT0" class="option-title"></div><div id="optD0" class="option-desc"></div></div>
+            <div id="opt1" class="option-card"><div id="optT1" class="option-title"></div><div id="optD1" class="option-desc"></div></div>
+            <div id="opt2" class="option-card"><div id="optT2" class="option-title"></div><div id="optD2" class="option-desc"></div></div>
+            <div id="opt3" class="option-card"><div id="optT3" class="option-title"></div><div id="optD3" class="option-desc"></div></div>
+          </div>
+          <div id="feedbackLine" class="feedback-line">👆 Levanta el dedo índice y señala una zona marcada en el rostro.</div>
+        </div>
+        <div class="result-card glass">
+          <div id="productTitle" class="result-title">—</div>
+          <div id="productReason" class="result-reason">Señala una zona para ver información.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
